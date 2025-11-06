@@ -1,0 +1,1251 @@
+{
+    "name": "[Respondi] Solicitação de site",
+    "flow": [
+        {
+            "id": 1,
+            "module": "gateway:CustomWebHook",
+            "version": 1,
+            "parameters": {
+                "hook": 979068,
+                "maxResults": 1
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "hook": {
+                            "data": {
+                                "editable": "true"
+                            },
+                            "label": "[Respondi] Solicitação de site"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "hook",
+                        "type": "hook:gateway-webhook",
+                        "label": "Webhook",
+                        "required": true
+                    },
+                    {
+                        "name": "maxResults",
+                        "type": "number",
+                        "label": "Maximum number of results"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "module": "trello:createCard",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 4047910
+            },
+            "mapper": {
+                "name": "{{1.respondent.answers.`Qual o nome da sua marca?`}}",
+                "list_id": "65de04451a2841cd75add60c",
+                "board_id": "65de0444bf4b760910ccc01c",
+                "dueComplete": false,
+                "list_id_select_or_manual": "select"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "list_id": {
+                            "label": "Solicitações"
+                        },
+                        "board_id": {
+                            "label": "WEB - MaisFlow (Área de trabalho do Trello)"
+                        },
+                        "position": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "labels_id": {
+                            "mode": "chose",
+                            "collapsed": true
+                        },
+                        "members_id": {
+                            "mode": "chose"
+                        },
+                        "dueComplete": {
+                            "mode": "chose"
+                        },
+                        "select_or_manual_cardID": {
+                            "label": "Empty"
+                        },
+                        "list_id_select_or_manual": {
+                            "label": "Select"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "trello"
+                            },
+                            "label": "Trello - pedropaulo0647 (pedropaulo631)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:trello",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "list_id_select_or_manual",
+                        "type": "select",
+                        "label": "Enter a List ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "manual",
+                                "select"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Name"
+                    },
+                    {
+                        "name": "description",
+                        "type": "text",
+                        "label": "Description"
+                    },
+                    {
+                        "name": "position",
+                        "type": "select",
+                        "label": "Position",
+                        "validate": {
+                            "enum": [
+                                "top",
+                                "bottom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "start",
+                        "time": false,
+                        "type": "date",
+                        "label": "Start date"
+                    },
+                    {
+                        "name": "due_date",
+                        "time": true,
+                        "type": "date",
+                        "label": "Due date"
+                    },
+                    {
+                        "name": "dueComplete",
+                        "type": "boolean",
+                        "label": "Due complete",
+                        "required": true
+                    },
+                    {
+                        "name": "urlSource",
+                        "type": "url",
+                        "label": "File URL"
+                    },
+                    {
+                        "name": "filename",
+                        "type": "text",
+                        "label": "File name"
+                    },
+                    {
+                        "name": "filedata",
+                        "type": "buffer",
+                        "label": "File data"
+                    },
+                    {
+                        "name": "select_or_manual_cardID",
+                        "type": "select",
+                        "label": "Copy card",
+                        "validate": {
+                            "enum": [
+                                "manually",
+                                "select"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "board_id",
+                        "type": "select",
+                        "label": "Board",
+                        "required": true
+                    },
+                    {
+                        "name": "list_id",
+                        "type": "select",
+                        "label": "List",
+                        "required": true
+                    },
+                    {
+                        "name": "labels_id",
+                        "type": "select",
+                        "label": "Labels",
+                        "multiple": true
+                    },
+                    {
+                        "name": "members_id",
+                        "type": "select",
+                        "label": "Members",
+                        "multiple": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "trello:editACard",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 4047910
+            },
+            "mapper": {
+                "cover": {},
+                "card_id": "{{2.id}}",
+                "description": "**Email:** {{1.respondent.answers.`Qual seu e-mail?`}}\n\n**Nome:**  {{1.respondent.answers.`Qual seu nome?`}}\n\n**Nome da marca:** {{1.respondent.answers.`Qual o nome da sua marca?`}}\n\n**Instagram:** {{1.respondent.answers.`Qual o @ do instagram da sua marca?`}}\n\n**Whatsapp:** {{1.respondent.answers.`Qual é o seu WhatsApp para contato com clientes?`}}\n\n**CRECI:** {{1.respondent.answers.`Qual seu CRECI?`}}\n\n**Cidade:** {{1.respondent.answers.`Qual cidade você atende?`}}\n\n**Domínio:** {{1.respondent.answers.`Qual domínio deseja usar como seu site?`}}\n\n**Logo:** {{1.respondent.answers.`Tem uma logo da sua marca?`}}\n\nCard ID {{2.id}}",
+                "manual_or_select": "manual"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "cover": {
+                            "nested": {
+                                "size": {
+                                    "mode": "chose",
+                                    "label": "Empty"
+                                },
+                                "color": {
+                                    "mode": "chose",
+                                    "label": "Empty"
+                                },
+                                "brightness": {
+                                    "mode": "chose",
+                                    "label": "Empty"
+                                }
+                            }
+                        },
+                        "closed": {
+                            "mode": "chose"
+                        },
+                        "moveCard": {
+                            "label": "Empty"
+                        },
+                        "position": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "labels_id": {
+                            "mode": "chose"
+                        },
+                        "members_id": {
+                            "mode": "chose"
+                        },
+                        "subscribed": {
+                            "mode": "chose"
+                        },
+                        "dueComplete": {
+                            "mode": "chose"
+                        },
+                        "manual_or_select": {
+                            "label": "Enter manually"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "trello"
+                            },
+                            "label": "Trello - pedropaulo0647 (pedropaulo631)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:trello",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "manual_or_select",
+                        "type": "select",
+                        "label": "Enter Card ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "manual",
+                                "select"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "New name"
+                    },
+                    {
+                        "name": "description",
+                        "type": "text",
+                        "label": "New description",
+                        "validate": {
+                            "max": 16384
+                        }
+                    },
+                    {
+                        "name": "moveCard",
+                        "type": "select",
+                        "label": "Move a card",
+                        "validate": {
+                            "enum": [
+                                "boardOnly",
+                                "boardAndList"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "labels_id",
+                        "spec": {
+                            "name": "value",
+                            "type": "text",
+                            "label": "Label ID"
+                        },
+                        "type": "array",
+                        "label": "Labels"
+                    },
+                    {
+                        "name": "position",
+                        "type": "select",
+                        "label": "Position",
+                        "validate": {
+                            "enum": [
+                                "top",
+                                "bottom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "due_date",
+                        "time": false,
+                        "type": "date",
+                        "label": "Due date"
+                    },
+                    {
+                        "name": "dueComplete",
+                        "type": "boolean",
+                        "label": "Due complete"
+                    },
+                    {
+                        "name": "members_id",
+                        "spec": {
+                            "name": "value",
+                            "type": "text",
+                            "label": "Member ID"
+                        },
+                        "type": "array",
+                        "label": "Members"
+                    },
+                    {
+                        "name": "idAttachmentCover",
+                        "type": "text",
+                        "label": "Attachment cover ID"
+                    },
+                    {
+                        "name": "cover",
+                        "spec": [
+                            {
+                                "name": "color",
+                                "type": "select",
+                                "label": "Color",
+                                "validate": {
+                                    "enum": [
+                                        "pink",
+                                        "yellow",
+                                        "lime",
+                                        "blue",
+                                        "black",
+                                        "orange",
+                                        "red",
+                                        "purple",
+                                        "sky",
+                                        "green"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "brightness",
+                                "type": "select",
+                                "label": "Brightness",
+                                "validate": {
+                                    "enum": [
+                                        "dark",
+                                        "light"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "size",
+                                "type": "select",
+                                "label": "Size",
+                                "validate": {
+                                    "enum": [
+                                        "normal",
+                                        "full"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "Unsplash URL"
+                            },
+                            {
+                                "name": "idAttachment",
+                                "type": "text",
+                                "label": "Attachment ID"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Cover"
+                    },
+                    {
+                        "name": "subscribed",
+                        "type": "boolean",
+                        "label": "Subscribe"
+                    },
+                    {
+                        "name": "closed",
+                        "type": "boolean",
+                        "label": "Archive"
+                    },
+                    {
+                        "name": "card_id",
+                        "type": "text",
+                        "label": "Card ID",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 6,
+            "module": "trello:createAChecklist",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 4047910
+            },
+            "mapper": {
+                "name": "Checklist",
+                "card_id": "{{3.id}}",
+                "manual_or_select_card": "manual"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "position": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "manual_or_select_card": {
+                            "label": "Enter manually"
+                        },
+                        "select_or_manual_checklist": {
+                            "label": "Empty"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "trello"
+                            },
+                            "label": "Trello - pedropaulo0647 (pedropaulo631)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:trello",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "manual_or_select_card",
+                        "type": "select",
+                        "label": "Enter a Card ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "manual",
+                                "select"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Name",
+                        "required": true,
+                        "validate": {
+                            "max": 16384
+                        }
+                    },
+                    {
+                        "name": "position",
+                        "type": "select",
+                        "label": "Position",
+                        "validate": {
+                            "enum": [
+                                "top",
+                                "bottom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "select_or_manual_checklist",
+                        "type": "select",
+                        "label": "Enter Checklist ID",
+                        "validate": {
+                            "enum": [
+                                "manual",
+                                "select"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "card_id",
+                        "type": "text",
+                        "label": "Card ID",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 10,
+            "module": "builtin:BasicFeeder",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "array": [
+                    "Criar site wordpress na hostinger",
+                    "Fazer uma cópia do site wordpress padronizado para nova conta do cliente, utilizando o plugin All-in-One WP Migration",
+                    "Comprar e propagar domínio personalizado",
+                    "Criar banner e logo personalizada, e adicionar no site",
+                    "Personalizar sessão de quem somos",
+                    "Criar token de acesso ao Wordpress com o Postman",
+                    "Duplicar automação de cadastro de imóvel",
+                    "Fazer login de acesso a conta do cliente no make"
+                ]
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "array": {
+                            "mode": "chose",
+                            "items": [
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null
+                            ]
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "mode": "edit",
+                        "name": "array",
+                        "spec": [],
+                        "type": "array",
+                        "label": "Array"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 7,
+            "module": "trello:createChecklistItem",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 4047910
+            },
+            "mapper": {
+                "name": "{{10.value}}",
+                "checked": false,
+                "checklist_id": "{{6.id}}",
+                "select_or_manual": "manual"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1500,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "checked": {
+                            "mode": "chose"
+                        },
+                        "position": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "select_or_manual": {
+                            "label": "Enter manually"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "trello"
+                            },
+                            "label": "Trello - pedropaulo0647 (pedropaulo631)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:trello",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select_or_manual",
+                        "type": "select",
+                        "label": "Enter Checklist ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "manual",
+                                "select"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Item name",
+                        "required": true,
+                        "validate": {
+                            "max": 16384
+                        }
+                    },
+                    {
+                        "name": "position",
+                        "type": "select",
+                        "label": "Position",
+                        "validate": {
+                            "enum": [
+                                "top",
+                                "bottom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "checked",
+                        "type": "boolean",
+                        "label": "Checked",
+                        "required": true
+                    },
+                    {
+                        "name": "checklist_id",
+                        "type": "text",
+                        "label": "Checklist ID",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 5,
+            "module": "trello:getACard",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 4047910
+            },
+            "mapper": {
+                "card_id": "{{3.id}}",
+                "select_or_manual": "manual"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1800,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "select_or_manual": {
+                            "label": "Enter manually"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "trello"
+                            },
+                            "label": "Trello - pedropaulo0647 (pedropaulo631)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:trello",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select_or_manual",
+                        "type": "select",
+                        "label": "Enter a Card ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "manual",
+                                "select"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "card_id",
+                        "type": "text",
+                        "label": "Card ID",
+                        "required": true
+                    },
+                    {
+                        "name": "board_id",
+                        "type": "text",
+                        "label": "Board ID"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "module": "google-sheets:addRow",
+            "version": 2,
+            "parameters": {
+                "__IMTCONN__": 4048395
+            },
+            "mapper": {
+                "mode": "fromAll",
+                "values": {
+                    "0": "{{1.respondent.answers.`Qual seu e-mail?`}}",
+                    "1": "{{1.respondent.answers.`Qual seu nome?`}}",
+                    "2": "{{1.respondent.answers.`Qual o nome da sua marca?`}}",
+                    "3": "{{1.respondent.answers.`Qual o @ do instagram da sua marca?`}}",
+                    "4": "{{1.respondent.answers.`Qual é o seu WhatsApp para contato com clientes?`}}",
+                    "5": "{{1.respondent.answers.`Qual seu CRECI?`}}",
+                    "6": "{{1.respondent.answers.`Qual cidade você atende?`}}",
+                    "7": "{{1.respondent.answers.`Qual domínio deseja usar como seu site?`}}",
+                    "8": "{{1.respondent.answers.`Tem uma logo da sua marca?`}}",
+                    "9": "{{3.id}}",
+                    "10": "{{formatDate(now; \"DD/MM/YYYY HH:mm:ss\"; \"America/Sao_Paulo\")}}"
+                },
+                "sheetId": "Página1",
+                "spreadsheetId": "11Ukzlrz6qJX48Chgjv6NauC5l5M67KexkmUwNRszKUs",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "valueInputOption": "USER_ENTERED",
+                "insertUnformatted": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 2100,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "mode": {
+                            "label": "Select from all"
+                        },
+                        "sheetId": {
+                            "mode": "chose",
+                            "label": "Página1"
+                        },
+                        "includesHeaders": {
+                            "label": "Yes",
+                            "nested": [
+                                {
+                                    "name": "values",
+                                    "spec": [
+                                        {
+                                            "name": "0",
+                                            "type": "text",
+                                            "label": "E-mail (A)"
+                                        },
+                                        {
+                                            "name": "1",
+                                            "type": "text",
+                                            "label": "Nome (B)"
+                                        },
+                                        {
+                                            "name": "2",
+                                            "type": "text",
+                                            "label": "Nome da Marca (C)"
+                                        },
+                                        {
+                                            "name": "3",
+                                            "type": "text",
+                                            "label": "Instagram (D)"
+                                        },
+                                        {
+                                            "name": "4",
+                                            "type": "text",
+                                            "label": "Whatsapp (E)"
+                                        },
+                                        {
+                                            "name": "5",
+                                            "type": "text",
+                                            "label": "CRECI (F)"
+                                        },
+                                        {
+                                            "name": "6",
+                                            "type": "text",
+                                            "label": "Cidade (G)"
+                                        },
+                                        {
+                                            "name": "7",
+                                            "type": "text",
+                                            "label": "Domínio (H)"
+                                        },
+                                        {
+                                            "name": "8",
+                                            "type": "text",
+                                            "label": "Logo (I)"
+                                        },
+                                        {
+                                            "name": "9",
+                                            "type": "text",
+                                            "label": "Card ID (J)"
+                                        },
+                                        {
+                                            "name": "10",
+                                            "type": "text",
+                                            "label": "(K)"
+                                        },
+                                        {
+                                            "name": "11",
+                                            "type": "text",
+                                            "label": "(L)"
+                                        },
+                                        {
+                                            "name": "12",
+                                            "type": "text",
+                                            "label": "(M)"
+                                        },
+                                        {
+                                            "name": "13",
+                                            "type": "text",
+                                            "label": "(N)"
+                                        },
+                                        {
+                                            "name": "14",
+                                            "type": "text",
+                                            "label": "(O)"
+                                        },
+                                        {
+                                            "name": "15",
+                                            "type": "text",
+                                            "label": "(P)"
+                                        },
+                                        {
+                                            "name": "16",
+                                            "type": "text",
+                                            "label": "(Q)"
+                                        },
+                                        {
+                                            "name": "17",
+                                            "type": "text",
+                                            "label": "(R)"
+                                        },
+                                        {
+                                            "name": "18",
+                                            "type": "text",
+                                            "label": "(S)"
+                                        },
+                                        {
+                                            "name": "19",
+                                            "type": "text",
+                                            "label": "(T)"
+                                        },
+                                        {
+                                            "name": "20",
+                                            "type": "text",
+                                            "label": "(U)"
+                                        },
+                                        {
+                                            "name": "21",
+                                            "type": "text",
+                                            "label": "(V)"
+                                        },
+                                        {
+                                            "name": "22",
+                                            "type": "text",
+                                            "label": "(W)"
+                                        },
+                                        {
+                                            "name": "23",
+                                            "type": "text",
+                                            "label": "(X)"
+                                        },
+                                        {
+                                            "name": "24",
+                                            "type": "text",
+                                            "label": "(Y)"
+                                        },
+                                        {
+                                            "name": "25",
+                                            "type": "text",
+                                            "label": "(Z)"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Values"
+                                }
+                            ]
+                        },
+                        "insertDataOption": {
+                            "mode": "chose",
+                            "label": "Insert rows"
+                        },
+                        "valueInputOption": {
+                            "mode": "chose",
+                            "label": "User entered"
+                        },
+                        "insertUnformatted": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                            },
+                            "label": "Sheets pedropaulo0647 (pedropaulo0647@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "mode",
+                        "type": "select",
+                        "label": "Search Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "insertUnformatted",
+                        "type": "boolean",
+                        "label": "Unformatted",
+                        "required": true
+                    },
+                    {
+                        "name": "valueInputOption",
+                        "type": "select",
+                        "label": "Value input option",
+                        "validate": {
+                            "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "insertDataOption",
+                        "type": "select",
+                        "label": "Insert data option",
+                        "validate": {
+                            "enum": [
+                                "INSERT_ROWS",
+                                "OVERWRITE"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "text",
+                        "label": "Spreadsheet ID",
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "select",
+                        "label": "Sheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "includesHeaders",
+                        "type": "select",
+                        "label": "Table contains headers",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                true,
+                                false
+                            ]
+                        }
+                    },
+                    {
+                        "name": "values",
+                        "spec": [
+                            {
+                                "name": "0",
+                                "type": "text",
+                                "label": "E-mail (A)"
+                            },
+                            {
+                                "name": "1",
+                                "type": "text",
+                                "label": "Nome (B)"
+                            },
+                            {
+                                "name": "2",
+                                "type": "text",
+                                "label": "Nome da Marca (C)"
+                            },
+                            {
+                                "name": "3",
+                                "type": "text",
+                                "label": "Instagram (D)"
+                            },
+                            {
+                                "name": "4",
+                                "type": "text",
+                                "label": "Whatsapp (E)"
+                            },
+                            {
+                                "name": "5",
+                                "type": "text",
+                                "label": "CRECI (F)"
+                            },
+                            {
+                                "name": "6",
+                                "type": "text",
+                                "label": "Cidade (G)"
+                            },
+                            {
+                                "name": "7",
+                                "type": "text",
+                                "label": "Domínio (H)"
+                            },
+                            {
+                                "name": "8",
+                                "type": "text",
+                                "label": "Logo (I)"
+                            },
+                            {
+                                "name": "9",
+                                "type": "text",
+                                "label": "Card ID (J)"
+                            },
+                            {
+                                "name": "10",
+                                "type": "text",
+                                "label": "(K)"
+                            },
+                            {
+                                "name": "11",
+                                "type": "text",
+                                "label": "(L)"
+                            },
+                            {
+                                "name": "12",
+                                "type": "text",
+                                "label": "(M)"
+                            },
+                            {
+                                "name": "13",
+                                "type": "text",
+                                "label": "(N)"
+                            },
+                            {
+                                "name": "14",
+                                "type": "text",
+                                "label": "(O)"
+                            },
+                            {
+                                "name": "15",
+                                "type": "text",
+                                "label": "(P)"
+                            },
+                            {
+                                "name": "16",
+                                "type": "text",
+                                "label": "(Q)"
+                            },
+                            {
+                                "name": "17",
+                                "type": "text",
+                                "label": "(R)"
+                            },
+                            {
+                                "name": "18",
+                                "type": "text",
+                                "label": "(S)"
+                            },
+                            {
+                                "name": "19",
+                                "type": "text",
+                                "label": "(T)"
+                            },
+                            {
+                                "name": "20",
+                                "type": "text",
+                                "label": "(U)"
+                            },
+                            {
+                                "name": "21",
+                                "type": "text",
+                                "label": "(V)"
+                            },
+                            {
+                                "name": "22",
+                                "type": "text",
+                                "label": "(W)"
+                            },
+                            {
+                                "name": "23",
+                                "type": "text",
+                                "label": "(X)"
+                            },
+                            {
+                                "name": "24",
+                                "type": "text",
+                                "label": "(Y)"
+                            },
+                            {
+                                "name": "25",
+                                "type": "text",
+                                "label": "(Z)"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Values"
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": [
+                [
+                    {
+                        "id": 12,
+                        "module": "util:ComposeTransformer",
+                        "version": 1,
+                        "parameters": {},
+                        "mapper": {
+                            "value": "task1, task2, task3"
+                        },
+                        "metadata": {
+                            "designer": {
+                                "x": 910,
+                                "y": -1466,
+                                "messages": [
+                                    {
+                                        "category": "link",
+                                        "severity": "warning",
+                                        "message": "The module is not connected to the data flow."
+                                    },
+                                    {
+                                        "category": "last",
+                                        "severity": "warning",
+                                        "message": "A transformer should not be the last module in the route."
+                                    }
+                                ]
+                            },
+                            "restore": {},
+                            "expect": [
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Text"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            ]
+        },
+        "zone": "us2.make.com",
+        "notes": []
+    }
+}

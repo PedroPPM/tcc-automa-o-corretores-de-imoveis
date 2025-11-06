@@ -1,0 +1,697 @@
+{
+    "name": "[TCC] - Cadastrando Imóvel",
+    "flow": [
+        {
+            "id": 1,
+            "module": "gateway:CustomWebHook",
+            "version": 1,
+            "parameters": {
+                "hook": 629982,
+                "maxResults": 1
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "hook": {
+                            "data": {
+                                "editable": "true"
+                            },
+                            "label": "[Wordpress] - Cadastrando Imóvel"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "hook",
+                        "type": "hook:gateway-webhook",
+                        "label": "Webhook",
+                        "required": true
+                    },
+                    {
+                        "name": "maxResults",
+                        "type": "number",
+                        "label": "Maximum number of results"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 38,
+            "module": "http:ActionGetFile",
+            "version": 3,
+            "parameters": {
+                "handleErrors": false
+            },
+            "mapper": {
+                "url": "{{1.respondent.raw_answers[6].answer[1].temporary_public_link}}",
+                "method": "get",
+                "serializeUrl": false,
+                "shareCookies": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0
+                },
+                "restore": {},
+                "parameters": [
+                    {
+                        "name": "handleErrors",
+                        "type": "boolean",
+                        "label": "Evaluate all states as errors (except for 2xx and 3xx )",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "serializeUrl",
+                        "type": "boolean",
+                        "label": "Serialize URL",
+                        "required": true
+                    },
+                    {
+                        "name": "method",
+                        "type": "hidden",
+                        "label": "Method"
+                    },
+                    {
+                        "name": "shareCookies",
+                        "type": "boolean",
+                        "label": "Share cookies with other HTTP modules",
+                        "required": true
+                    }
+                ],
+                "advanced": true
+            }
+        },
+        {
+            "id": 36,
+            "module": "wordpress:createMediaItem",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 2679564
+            },
+            "mapper": {
+                "data": "{{38.data}}",
+                "fileName": "{{38.fileName}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "wordpress4"
+                            },
+                            "label": "My WordPress connection (pedropaulopp0647)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:wordpress4",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "data",
+                        "type": "buffer",
+                        "label": "Data",
+                        "required": true
+                    },
+                    {
+                        "name": "fileName",
+                        "type": "filename",
+                        "label": "File name",
+                        "required": true
+                    },
+                    {
+                        "name": "title",
+                        "type": "text",
+                        "label": "Title"
+                    },
+                    {
+                        "name": "altText",
+                        "type": "text",
+                        "label": "Alternative text"
+                    },
+                    {
+                        "name": "caption",
+                        "type": "text",
+                        "label": "Caption"
+                    },
+                    {
+                        "name": "description",
+                        "type": "text",
+                        "label": "Description"
+                    },
+                    {
+                        "name": "post",
+                        "type": "number",
+                        "label": "Post ID"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 28,
+            "module": "wordpress:createPost",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 2679564
+            },
+            "mapper": {
+                "type": "imovel",
+                "title": "{{1.respondent.answers.`Título do Imóvel`}}",
+                "status": "publish",
+                "content": "🏠 {{1.respondent.answers.`Escolha o tipo de imóvel`}} 🛏️  {{1.respondent.answers.`Quantos quartos o imóvel tem?`}} 🚿  {{1.respondent.answers.`Quantos banheiros o imóvel tem?`}} 🔲  {{1.respondent.answers.`Qual a área do imóvel em metros quadrados?`}}m²\n<h4>R$ {{1.respondent.answers.`Qual o preço do imóvel?`}}</h4>",
+                "featuredMedia": "{{36.ID}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "meta": {
+                            "mode": "chose"
+                        },
+                        "tags": {
+                            "mode": "chose"
+                        },
+                        "type": {
+                            "mode": "chose",
+                            "label": "Imóveis"
+                        },
+                        "author": {
+                            "mode": "chose"
+                        },
+                        "format": {
+                            "mode": "chose"
+                        },
+                        "status": {
+                            "mode": "chose",
+                            "label": "Publish"
+                        },
+                        "sticky": {
+                            "mode": "chose"
+                        },
+                        "taxonomy": {
+                            "mode": "chose"
+                        },
+                        "categories": {
+                            "mode": "chose"
+                        },
+                        "pingStatus": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "commentStatus": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "wordpress4"
+                            },
+                            "label": "My WordPress connection (pedropaulopp0647)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:wordpress4",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "title",
+                        "type": "text",
+                        "label": "Title",
+                        "required": true
+                    },
+                    {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content",
+                        "required": true
+                    },
+                    {
+                        "name": "type",
+                        "type": "select",
+                        "label": "Type",
+                        "required": true
+                    },
+                    {
+                        "name": "excerpt",
+                        "type": "text",
+                        "label": "Excerpt"
+                    },
+                    {
+                        "name": "date",
+                        "type": "date",
+                        "label": "Date"
+                    },
+                    {
+                        "name": "slug",
+                        "type": "text",
+                        "label": "Slug"
+                    },
+                    {
+                        "name": "status",
+                        "type": "select",
+                        "label": "Status"
+                    },
+                    {
+                        "name": "format",
+                        "type": "select",
+                        "label": "Format"
+                    },
+                    {
+                        "name": "parent",
+                        "type": "number",
+                        "label": "Parent object ID"
+                    },
+                    {
+                        "name": "categories",
+                        "type": "select",
+                        "label": "Categories",
+                        "multiple": true
+                    },
+                    {
+                        "name": "tags",
+                        "type": "select",
+                        "label": "Tags",
+                        "multiple": true
+                    },
+                    {
+                        "name": "author",
+                        "type": "select",
+                        "label": "Author"
+                    },
+                    {
+                        "name": "featuredMedia",
+                        "type": "number",
+                        "label": "Featured media ID"
+                    },
+                    {
+                        "name": "template",
+                        "type": "text",
+                        "label": "Template"
+                    },
+                    {
+                        "name": "password",
+                        "type": "text",
+                        "label": "Password"
+                    },
+                    {
+                        "name": "sticky",
+                        "type": "boolean",
+                        "label": "Sticky"
+                    },
+                    {
+                        "name": "commentStatus",
+                        "type": "select",
+                        "label": "Comment status",
+                        "validate": {
+                            "enum": [
+                                "open",
+                                "closed"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "pingStatus",
+                        "type": "select",
+                        "label": "Ping status",
+                        "validate": {
+                            "enum": [
+                                "open",
+                                "closed"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "taxonomy",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "values",
+                                "type": "array",
+                                "label": "Values",
+                                "required": true
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Additional fields"
+                    },
+                    {
+                        "name": "meta",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Metadata (custom fields)"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 33,
+            "module": "util:FunctionSleep",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "duration": "7"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 0
+                },
+                "restore": {},
+                "expect": [
+                    {
+                        "name": "duration",
+                        "type": "uinteger",
+                        "label": "Delay",
+                        "required": true,
+                        "validate": {
+                            "max": 300,
+                            "min": 1
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "id": 25,
+            "module": "http:ActionSendData",
+            "version": 3,
+            "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+            },
+            "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://miniplacasolar.com/wp-json/wp/v2/imovel/{{28.id}}",
+                "data": "{\r\n    \"title\": \"{{1.respondent.answers.`Título do Imóvel`}}\",\r\n    \"status\": \"publish\",\r\n    \"slug\": \"postmanual\",\r\n    \"type\": \"imovel\",\r\n    \"content\": {\r\n      \"rendered\": \"\\t\\t<div data-elementor-type=\\\"wp-post\\\" data-elementor-id=\\\"409\\\" class=\\\"elementor elementor-409\\\" data-elementor-post-type=\\\"imovel\\\">\\n\\t\\t\\t\\t<div class=\\\"elementor-element elementor-element-35fcc9e e-con-full e-flex e-con e-parent\\\" data-id=\\\"35fcc9e\\\" data-element_type=\\\"container\\\">\\n\\t\\t\\t\\t<div class=\\\"elementor-element elementor-element-46dc4a5 elementor-skin-slideshow elementor-arrows-yes elementor-widget elementor-widget-media-carousel\\\" data-id=\\\"46dc4a5\\\" data-element_type=\\\"widget\\\" data-settings=\\\"{&quot;skin&quot;:&quot;slideshow&quot;,&quot;effect&quot;:&quot;slide&quot;,&quot;show_arrows&quot;:&quot;yes&quot;,&quot;speed&quot;:500,&quot;autoplay&quot;:&quot;yes&quot;,&quot;autoplay_speed&quot;:5000,&quot;loop&quot;:&quot;yes&quot;,&quot;pause_on_hover&quot;:&quot;yes&quot;,&quot;pause_on_interaction&quot;:&quot;yes&quot;,&quot;space_between&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;space_between_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;space_between_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]}}\\\" data-widget_type=\\\"media-carousel.default\\\">\\n\\t\\t\\t\\t<div class=\\\"elementor-widget-container\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-swiper\\\">\\n\\t\\t\\t\\t\\t<div class=\\\"elementor-main-swiper swiper\\\" role=\\\"region\\\" aria-roledescription=\\\"carousel\\\" aria-label=\\\"Slides\\\">\\n\\t\\t\\t\\t<div class=\\\"swiper-wrapper\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t<a href=\\\"{{1.respondent.raw_answers[6].answer[1].temporary_public_link}}\\\" data-elementor-open-lightbox=\\\"yes\\\" data-elementor-lightbox-slideshow=\\\"46dc4a5\\\" data-elementor-lightbox-title=\\\"\\\" data-e-action-hash=\\\"#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MTkxLCJ1cmwiOiJodHRwczpcL1wvbWluaXBsYWNhc29sYXIuY29tXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDI1XC8wNFwvZmlsZS5qcGVnIiwic2xpZGVzaG93IjoiNDZkYzRhNSJ9\\\">\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"background-image: url(&#039;{{1.respondent.raw_answers[6].answer[2].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t</a>\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t<a href=\\\"{{1.respondent.raw_answers[6].answer[3].temporary_public_link}}\\\" data-elementor-open-lightbox=\\\"yes\\\" data-elementor-lightbox-slideshow=\\\"46dc4a5\\\" data-elementor-lightbox-title=\\\"\\\" data-e-action-hash=\\\"#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MTksInVybCI6Imh0dHBzOlwvXC9taW5pcGxhY2Fzb2xhci5jb21cL3dwLWNvbnRlbnRcL3VwbG9hZHNcLzIwMjVcLzA0XC9CbHVlLVBob3RvZ3JhcGhpYy1SZWFsLVN0YXRlLU9mZmljZS1QcmVzZW50YXRpb24ucG5nIiwic2xpZGVzaG93IjoiNDZkYzRhNSJ9\\\">\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"background-image: url(&#039;{{1.respondent.raw_answers[6].answer[4].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t</a>\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"background-image: url(&#039;{{1.respondent.raw_answers[6].answer[5].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"background-image: url(&#039;{{1.respondent.raw_answers[6].answer[5].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"background-image: url(&#039;{{1.respondent.raw_answers[6].answer[4].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-swiper-button elementor-swiper-button-prev\\\" role=\\\"button\\\" tabindex=\\\"0\\\" aria-label=\\\"Previous\\\">\\n\\t\\t\\t\\t\\t\\t\\t<svg aria-hidden=\\\"true\\\" class=\\\"e-font-icon-svg e-eicon-chevron-left\\\" viewBox=\\\"0 0 1000 1000\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\"><path d=\\\"M646 125C629 125 613 133 604 142L308 442C296 454 292 471 292 487 292 504 296 521 308 533L604 854C617 867 629 875 646 875 663 875 679 871 692 858 704 846 713 829 713 812 713 796 708 779 692 767L438 487 692 225C700 217 708 204 708 187 708 171 704 154 692 142 675 129 663 125 646 125Z\\\"></path></svg>\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-swiper-button elementor-swiper-button-next\\\" role=\\\"button\\\" tabindex=\\\"0\\\" aria-label=\\\"Next\\\">\\n\\t\\t\\t\\t\\t\\t\\t<svg aria-hidden=\\\"true\\\" class=\\\"e-font-icon-svg e-eicon-chevron-right\\\" viewBox=\\\"0 0 1000 1000\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\"><path d=\\\"M696 533C708 521 713 504 713 487 713 471 708 454 696 446L400 146C388 133 375 125 354 125 338 125 325 129 313 142 300 154 292 171 292 187 292 204 296 221 308 233L563 492 304 771C292 783 288 800 288 817 288 833 296 850 308 863 321 871 338 875 354 875 371 875 388 867 400 854L696 533Z\\\"></path></svg>\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-swiper\\\">\\n\\t\\t\\t\\t\\t<div class=\\\"elementor-main-swiper swiper elementor-thumbnails-swiper swiper\\\" role=\\\"region region\\\" aria-roledescription=\\\"carousel carousel\\\" aria-label=\\\"Slides Slides\\\">\\n\\t\\t\\t\\t<div class=\\\"swiper-wrapper\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"{{1.respondent.raw_answers[6].answer[3].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t</a>\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"background-image: url(&#039;{{1.respondent.raw_answers[6].answer[2].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t</a>\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"background-image: url(&#039;{{1.respondent.raw_answers[6].answer[1].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"background-image: url(&#039;{{1.respondent.raw_answers[6].answer[2].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"swiper-slide\\\" role=\\\"group\\\" aria-roledescription=\\\"slide\\\">\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t<div class=\\\"elementor-carousel-image\\\" role=\\\"img\\\" aria-label=\\\"\\\" style=\\\"background-image: url(&#039;{{1.respondent.raw_answers[6].answer[3].temporary_public_link}}&#039;)\\\">\\n\\n\\t\\t\\t\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>\\n\\t\\t<div class=\\\"elementor-element elementor-element-1ccb263 e-flex e-con-boxed e-con e-parent\\\" data-id=\\\"1ccb263\\\" data-element_type=\\\"container\\\">\\n\\t\\t\\t\\t\\t<div class=\\\"e-con-inner\\\">\\n\\t\\t\\t\\t<div class=\\\"elementor-element elementor-element-cfbce33 elementor-widget elementor-widget-heading\\\" data-id=\\\"cfbce33\\\" data-element_type=\\\"widget\\\" data-widget_type=\\\"heading.default\\\">\\n\\t\\t\\t\\t<div class=\\\"elementor-widget-container\\\">\\n\\t\\t\\t\\t\\t<h2 class=\\\"elementor-heading-title elementor-size-default\\\"><h4>{{1.respondent.answers.`Escolha o tipo de imóvel`}}</h4>\\n<h1>R$ {{1.respondent.answers.`Qual o preço do imóvel?`}}</h1>\\n<br>\\n<h6>🛏️ {{1.respondent.answers.`Quantos quartos o imóvel tem?`}} Quarto 🚿 {{1.respondent.answers.`Quantos banheiros o imóvel tem?`}} Banheiro 🔲 {{1.respondent.answers.`Qual a área do imóvel em metros quadrados?`}}m²</h6></h2>\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>\\n\\t\\t<div class=\\\"elementor-element elementor-element-e2f096c e-flex e-con-boxed e-con e-parent\\\" data-id=\\\"e2f096c\\\" data-element_type=\\\"container\\\">\\n\\t\\t\\t\\t\\t<div class=\\\"e-con-inner\\\">\\n\\t\\t\\t\\t<div class=\\\"elementor-element elementor-element-501f6aa elementor-widget elementor-widget-heading\\\" data-id=\\\"501f6aa\\\" data-element_type=\\\"widget\\\" data-widget_type=\\\"heading.default\\\">\\n\\t\\t\\t\\t<div class=\\\"elementor-widget-container\\\">\\n\\t\\t\\t\\t\\t<h2 class=\\\"elementor-heading-title elementor-size-default\\\"><h1>{{1.respondent.answers.`Título do Imóvel`}}</h1>\\n<h3>{{1.respondent.answers.`Qual o endereço do Imóvel?`}}</h3>\\n<h4>{{1.respondent.answers.`Descrição do Imóvel`}}</h4></h2>\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>\\n\\t\\t\"},\r\n    \"meta\": {\r\n      \"_elementor_edit_mode\": \"builder\",\r\n      \"_elementor_data\": \"[{\\\"id\\\":\\\"35fcc9e\\\",\\\"elType\\\":\\\"container\\\",\\\"settings\\\":{\\\"content_width\\\":\\\"full\\\",\\\"width\\\":{\\\"unit\\\":\\\"%\\\",\\\"size\\\":95,\\\"sizes\\\":[]},\\\"width_tablet\\\":{\\\"unit\\\":\\\"%\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"width_mobile\\\":{\\\"unit\\\":\\\"%\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"min_height\\\":{\\\"unit\\\":\\\"vh\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"min_height_tablet\\\":{\\\"unit\\\":\\\"vh\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"min_height_mobile\\\":{\\\"unit\\\":\\\"vh\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"presetTitle\\\":\\\"Cont\\u00eainer\\\",\\\"presetIcon\\\":\\\"eicon-container\\\",\\\"_title\\\":\\\"Cont\\u00eainer\\\"},\\\"elements\\\":[{\\\"id\\\":\\\"46dc4a5\\\",\\\"elType\\\":\\\"widget\\\",\\\"settings\\\":{\\\"skin\\\":\\\"slideshow\\\",\\\"slides_name\\\":\\\"Slides\\\",\\\"slides\\\":[{\\\"image\\\":{\\\"url\\\":\\\"{{1.respondent.raw_answers[6].answer[1].temporary_public_link}}\\\",\\\"id\\\":191,\\\"alt\\\":\\\"\\\",\\\"source\\\":\\\"library\\\",\\\"size\\\":\\\"\\\"},\\\"_id\\\":\\\"011ea6b\\\",\\\"image_link_to_type\\\":\\\"file\\\"},{\\\"image\\\":{\\\"url\\\":\\\"{{1.respondent.raw_answers[6].answer[2].temporary_public_link}}\\\",\\\"id\\\":19,\\\"alt\\\":\\\"\\\",\\\"source\\\":\\\"library\\\",\\\"size\\\":\\\"\\\"},\\\"_id\\\":\\\"97cb381\\\",\\\"image_link_to_type\\\":\\\"file\\\"},{\\\"image\\\":{\\\"url\\\":\\\"{{1.respondent.raw_answers[6].answer[3].temporary_public_link}}\\\"},\\\"_id\\\":\\\"ad9a1c7\\\"},{\\\"image\\\":{\\\"url\\\":\\\"{{1.respondent.raw_answers[6].answer[4].temporary_public_link}}\\\"},\\\"_id\\\":\\\"1c71904\\\"},{\\\"image\\\":{\\\"url\\\":\\\"{{1.respondent.raw_answers[6].answer[5].temporary_public_link}}\\\"},\\\"_id\\\":\\\"8e37747\\\"}],\\\"slideshow_height\\\":{\\\"unit\\\":\\\"custom\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"slideshow_height_tablet\\\":{\\\"unit\\\":\\\"custom\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"slideshow_height_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":265,\\\"sizes\\\":[]},\\\"slides_per_view\\\":\\\"1\\\",\\\"thumbs_ratio\\\":\\\"43\\\",\\\"image_size_custom_dimension\\\":{\\\"width\\\":\\\"100\\\",\\\"height\\\":\\\"100\\\"},\\\"image_fit\\\":\\\"contain\\\"},\\\"elements\\\":[],\\\"widgetType\\\":\\\"media-carousel\\\"}],\\\"isInner\\\":false},{\\\"id\\\":\\\"1ccb263\\\",\\\"elType\\\":\\\"container\\\",\\\"settings\\\":[],\\\"elements\\\":[{\\\"id\\\":\\\"cfbce33\\\",\\\"elType\\\":\\\"widget\\\",\\\"settings\\\":{\\\"title\\\":\\\"<h4>{{1.respondent.answers.`Escolha o tipo de imóvel`}}<\\\\/h4>\\\\n<h1>R$ {{1.respondent.answers.`Qual o preço do imóvel?`}}<\\\\/h1>\\\\n<br>\\\\n<h6>🛏️ {{1.respondent.answers.`Quantos quartos o imóvel tem?`}} Quarto 🚿 {{1.respondent.answers.`Quantos banheiros o imóvel tem?`}} Banheiro 🔲 {{1.respondent.answers.`Qual a área do imóvel em metros quadrados?`}}m\\u00b2 <\\\\/h6>\\\"},\\\"elements\\\":[],\\\"widgetType\\\":\\\"heading\\\"}],\\\"isInner\\\":false},{\\\"id\\\":\\\"e2f096c\\\",\\\"elType\\\":\\\"container\\\",\\\"settings\\\":[],\\\"elements\\\":[{\\\"id\\\":\\\"501f6aa\\\",\\\"elType\\\":\\\"widget\\\",\\\"settings\\\":{\\\"title\\\":\\\"<h1>{{1.respondent.answers.`Título do Imóvel`}}<\\\\/h1>\\\\n<h3>{{1.respondent.answers.`Qual o endereço do Imóvel?`}}<\\\\/h3>\\\\n<h4>{{1.respondent.answers.`Descrição do Imóvel`}}<\\\\/h4>\\\"},\\\"elements\\\":[],\\\"widgetType\\\":\\\"heading\\\"}],\\\"isInner\\\":false}]\"}\r\n  }",
+                "gzip": true,
+                "method": "put",
+                "headers": [
+                    {
+                        "name": "Authorization",
+                        "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL21pbmlwbGFjYXNvbGFyLmNvbSIsImlhdCI6MTc2MTc0Mzg1MywibmJmIjoxNzYxNzQzODUzLCJleHAiOjE3NjIzNDg2NTMsImRhdGEiOnsidXNlciI6eyJpZCI6IjEifX19.wQNpVKEm2cvve6L84nzOaADr5B4Gd0AhqtwMFRQuUB0"
+                    }
+                ],
+                "timeout": "",
+                "useMtls": false,
+                "authPass": "",
+                "authUser": "",
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "serializeUrl": false,
+                "shareCookies": false,
+                "parseResponse": false,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "followAllRedirects": false,
+                "rejectUnauthorized": true
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1500,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "qs": {
+                            "mode": "chose"
+                        },
+                        "method": {
+                            "mode": "chose",
+                            "label": "PUT"
+                        },
+                        "headers": {
+                            "mode": "chose",
+                            "items": [
+                                null
+                            ]
+                        },
+                        "bodyType": {
+                            "label": "Raw"
+                        },
+                        "contentType": {
+                            "label": "JSON (application/json)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "handleErrors",
+                        "type": "boolean",
+                        "label": "Evaluate all states as errors (except for 2xx and 3xx )",
+                        "required": true
+                    },
+                    {
+                        "name": "useNewZLibDeCompress",
+                        "type": "hidden"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "serializeUrl",
+                        "type": "boolean",
+                        "label": "Serialize URL",
+                        "required": true
+                    },
+                    {
+                        "name": "method",
+                        "type": "select",
+                        "label": "Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "get",
+                                "head",
+                                "post",
+                                "put",
+                                "patch",
+                                "delete",
+                                "options"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "headers",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Headers"
+                    },
+                    {
+                        "name": "qs",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Query String"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "validate": {
+                            "enum": [
+                                "raw",
+                                "x_www_form_urlencoded",
+                                "multipart_form_data"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "parseResponse",
+                        "type": "boolean",
+                        "label": "Parse response",
+                        "required": true
+                    },
+                    {
+                        "name": "authUser",
+                        "type": "text",
+                        "label": "User name"
+                    },
+                    {
+                        "name": "authPass",
+                        "type": "password",
+                        "label": "Password"
+                    },
+                    {
+                        "name": "timeout",
+                        "type": "uinteger",
+                        "label": "Timeout",
+                        "validate": {
+                            "max": 300,
+                            "min": 1
+                        }
+                    },
+                    {
+                        "name": "shareCookies",
+                        "type": "boolean",
+                        "label": "Share cookies with other HTTP modules",
+                        "required": true
+                    },
+                    {
+                        "name": "ca",
+                        "type": "cert",
+                        "label": "Self-signed certificate"
+                    },
+                    {
+                        "name": "rejectUnauthorized",
+                        "type": "boolean",
+                        "label": "Reject connections that are using unverified (self-signed) certificates",
+                        "required": true
+                    },
+                    {
+                        "name": "followRedirect",
+                        "type": "boolean",
+                        "label": "Follow redirect",
+                        "required": true
+                    },
+                    {
+                        "name": "useQuerystring",
+                        "type": "boolean",
+                        "label": "Disable serialization of multiple same query string keys as arrays",
+                        "required": true
+                    },
+                    {
+                        "name": "gzip",
+                        "type": "boolean",
+                        "label": "Request compressed content",
+                        "required": true
+                    },
+                    {
+                        "name": "useMtls",
+                        "type": "boolean",
+                        "label": "Use Mutual TLS",
+                        "required": true
+                    },
+                    {
+                        "name": "contentType",
+                        "type": "select",
+                        "label": "Content type",
+                        "validate": {
+                            "enum": [
+                                "text/plain",
+                                "application/json",
+                                "application/xml",
+                                "text/xml",
+                                "text/html",
+                                "custom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "data",
+                        "type": "buffer",
+                        "label": "Request content"
+                    },
+                    {
+                        "name": "followAllRedirects",
+                        "type": "boolean",
+                        "label": "Follow all redirect",
+                        "required": true
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": true,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "us2.make.com",
+        "notes": []
+    }
+}
